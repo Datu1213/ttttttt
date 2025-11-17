@@ -1,0 +1,161 @@
+# 🚀 Quick Start Guide - YouTube Shorts Recommendation System
+
+## 🎯 Get Started in 5 Minutes!
+
+### Option 1: One-Command Start (Recommended)
+```bash
+# Clone and setup everything
+git clone <your-repo>
+cd youtube-shorts-recommendation
+make full-pipeline
+```
+
+### Option 2: Step-by-Step Setup
+
+#### 1. Install Dependencies
+```bash
+# Create virtual environment
+python3.11 -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+
+# Install packages
+pip install -r requirements.txt
+```
+
+#### 2. Generate Data & Train Model
+```bash
+# Generate synthetic data
+python data_generator.py
+
+# Validate data quality  
+python data_validation.py
+
+# Train the ML model
+python train.py
+```
+
+#### 3. Start the API
+```bash
+# Start API server
+uvicorn api:app --host 0.0.0.0 --port 8000 --reload
+```
+
+#### 4. Launch UI (Optional)
+```bash
+# In a new terminal
+streamlit run streamlit_app.py --server.port 8501
+```
+
+## 🎮 **PLAY AROUND HERE:**
+
+### 📱 **Streamlit UI** (Interactive Interface)
+**→ http://localhost:8501** ←
+
+**Features:**
+- 🎯 **Single Prediction**: Test individual user-video predictions
+- 📊 **Batch Prediction**: Upload CSV files for bulk processing  
+- 📈 **Analytics Dashboard**: View system metrics
+- 🤖 **Model Info**: Explore model details and feature importance
+
+### 🔗 **API Endpoints** (For Developers)
+
+#### Health Check
+```bash
+curl http://localhost:8000/health
+```
+
+#### Single Prediction
+```bash
+curl -X POST "http://localhost:8000/predict" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "user_id": "user_123",
+    "video_id": "video_456", 
+    "watch_time": 45.5,
+    "hour_of_day": 14
+  }'
+```
+
+#### Batch Prediction
+```bash
+curl -X POST "http://localhost:8000/predict/batch" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "requests": [
+      {"user_id": "user_1", "video_id": "video_100", "watch_time": 30.0},
+      {"user_id": "user_2", "video_id": "video_200", "watch_time": 60.0}
+    ]
+  }'
+```
+
+#### Model Information
+```bash
+curl http://localhost:8000/model/info
+curl http://localhost:8000/metrics/features
+```
+
+## 🐳 **Docker Deployment** (Production Ready)
+
+### Quick Docker Start
+```bash
+# Build and run everything
+make deploy
+
+# Or manually:
+docker-compose up -d
+```
+
+**Access Points:**
+- **API**: http://localhost:8000
+- **Streamlit UI**: http://localhost:8501  
+- **MLflow**: http://localhost:5000
+- **Prometheus**: http://localhost:9090
+- **Grafana**: http://localhost:3000 (admin/admin123)
+
+### Production Deployment
+```bash
+# With monitoring stack
+docker-compose up -d
+
+# Check status
+docker-compose ps
+docker-compose logs -f api
+```
+
+## 🧪 **Testing**
+
+### API Tests
+```bash
+# Run comprehensive API tests
+python test_api.py
+
+# Or use pytest
+pytest test_api.py -v
+```
+
+### Load Testing
+```bash
+# Install locust
+pip install locust
+
+# Run load test
+locust -f locustfile.py --host http://localhost:8000 \
+  --headless -u 10 -r 2 -t 60s
+```
+
+## 📊 **Sample Data for Testing**
+
+### CSV Format for Batch Prediction
+```csv
+user_id,video_id,watch_time,hour_of_day
+user_1,video_100,45.5,14
+user_2,video_200,30.0,9
+user_3,video_300,120.0,22
+```
+
+### Expected Response Format
+```json
+{
+  "user_id": "user_123",
+  "video_id": "video_456",
+  "probability": 0.
